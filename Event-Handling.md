@@ -13,6 +13,8 @@ struct MyListener
 : private resplunk::event::EventProcessor<SomeEvent>
 , private resplunk::event::EventReactor<SomeEvent>
 {
+	//
+
 private:
 	virtual void onEvent(SomeEvent &e) const noexcept override
 	{
