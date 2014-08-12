@@ -72,3 +72,6 @@ struct MyEvent
 };
 ```
 That's it! Your new event type is ready to be used.
+
+## Event Recursion
+Although currently untested, event recursion should be fully supported.
