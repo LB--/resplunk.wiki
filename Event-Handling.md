@@ -10,8 +10,8 @@ You should also be aware of `resplunk::event::ListenerPriority`, which you can p
 Example event listener:
 ```cpp
 struct MyListener
-: resplunk::event::EventProcessor<SomeEvent>
-, resplunk::event::EventReactor<SomeEvent>
+: private resplunk::event::EventProcessor<SomeEvent>
+, private resplunk::event::EventReactor<SomeEvent>
 {
 	virtual void onEvent(SomeEvent &e) const noexcept override
 	{
