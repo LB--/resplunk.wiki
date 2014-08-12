@@ -3,6 +3,7 @@ Welcome to the Recipe Spelunker wiki!
 Recipe Spelunker is a C++1z game engine where the two primary goals are separation of client and server and maximum modularity. The client is effectively a render target that the server draws to, and knows nothing of any of the inner workings of the game (other than the bare basics). The name "Recipe Spelunker" is a play-on-words for a certain popular indie game. "Resplunk" is shorthand.
 
 # Server
+The server is located in the `server` branch.
 ## Concepts
 * [[Exceptions]]
 * [[Event Handling]]
@@ -10,4 +11,4 @@ Recipe Spelunker is a C++1z game engine where the two primary goals are separati
 * [[Threading]]
 
 # Client
-The client depends on [Magnum](https://github.com/mosra/magnum) for rendering.
+The client is located in the `client` branch. It depends on [Magnum](https://github.com/mosra/magnum) for rendering.
