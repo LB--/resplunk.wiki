@@ -43,7 +43,7 @@ When you `#include "resplunk/event/Event.hpp"` you get access to `resplunk::even
 When you `#include "resplunk/event/CancellableEvent.hpp"` you get access to `resplunk::event::CancellableEvent`, which is the base class for all events that can be cancelled. If an event is cancelled, invoking `react()` will have no effect.
 
 ### `CloneableEvent<>`
-When you `#include "resplunk/event/CloneableEvent.hpp"` you get access to `resplunk::event::CloneableEvent`, which is the base class for all events that can be cloned. Why or when would you need to clone an event? That's for you to decide. You should consult the documentation for [`Cloneable` types](Concepts/Cloning) to learn how to properly derive this event.
+When you `#include "resplunk/event/CloneableEvent.hpp"` you get access to `resplunk::event::CloneableEvent`, which is the base class for all events that can be cloned. Why or when would you need to clone an event? That's for you to decide. You should consult the documentation for [`Cloneable` types](Cloning) to learn how to properly derive this event.
 
 ### `ConstructEvent<>`
 When you `#include "resplunk/event/ConstructEvent.hpp"` you get access to `resplunk::event::ConstructEvent`, which is a template base class for classes that need to fire an event when they are constructed. `ConstructEvent`s intentionally ignore the inheritance tree for their particular class - as they are called from constructors, the more-derived class constructors have not been called yet. Once the `ConstructEvent` has ended, the more-derived class' constructor will call its own `ConstructEvent`, and so on.
