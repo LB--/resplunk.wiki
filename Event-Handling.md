@@ -17,7 +17,7 @@ struct MyListener
 	{
 		//process event
 	}
-	virtual void onEvent(SomeEvent const &) noexcept override
+	virtual void onEvent(SomeEvent const &e) noexcept override
 	{
 		//react to event
 	}
