@@ -9,7 +9,19 @@ You should also be aware of `resplunk::event::ListenerPriority`, which you can p
 
 Example event listener:
 ```cpp
-// TODO
+struct MyListener
+: resplunk::event::EventProcessor<SomeEvent>
+, resplunk::event::EventReactor<SomeEvent>
+{
+	virtual void onEvent(SomeEvent &e) const noexcept override
+	{
+		//process event
+	}
+	virtual void onEvent(SomeEvent const &) noexept override
+	{
+		//react to event
+	}
+};
 ```
 
 ## Calling Events
