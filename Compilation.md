@@ -1,4 +1,5 @@
 &lt;&lt; [[Home]]
+
 Both the server and the client can be compiled via CMake. You need CMake 3, not CMake 2.
 # Server
 The server currently has no dependencies. You _will_ need a compiler that supports C++1z to compile it. Clang 3.6.0 on Windows (via the [LLVM snapshots](http://llvm.org/builds/) for Visual Studio) works with some effort. Example cmake invocation:
