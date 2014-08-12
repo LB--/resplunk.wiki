@@ -43,7 +43,12 @@ As stated before, not all events are in the `resplunk::event::` namespace - they
 To implement your own kind of event, you need to derive from `resplunk::event::EventImplementor<>`. The first template parameter is your new event class, and the rest are all the parent event classes. For example, to create a server-specific event that can be cancelled:
 ```cpp
 struct MyEvent
-: resplunk::event::EventImplementor<MyEvent, resplunk::event::CanellableEvent, resplunk::server::Server::SpecificEvent>
+: resplunk::event::EventImplementor
+<
+	MyEvent,
+	resplunk::event::CanellableEvent,
+	resplunk::server::Server::SpecificEvent
+>
 {
 	MyEvent(resplunk::server::Server &s)
 	: resplunk::server::Server::Specific(s)
