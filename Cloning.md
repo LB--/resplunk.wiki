@@ -25,8 +25,8 @@ To properly clone an instance of a cloneable class, you need to call the static 
 ```cpp
 void f(SomeDerivedType const &v)
 {
-	auto clone0 = SomeDerivedType::Clone(v);
-	auto clone1 = SomeParentType::Clone(v);
+	auto clone0 = SomeDerivedType::Clone(v); //std::unique_ptr<SomeDerivedType>
+	auto clone1 = SomeParentType::Clone(v); //std::unique_ptr<SomeParentType>
 
 	g(clone0->some_method());
 	h(*clone1);
