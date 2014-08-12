@@ -15,7 +15,7 @@ You can invoke `call()` to have any event be both `process()`ed and `react()`ed 
 
 Example:
 ```cpp
-// TODO
+SomeEvent{/**/}.call();
 ```
 
 ## The predefined events
