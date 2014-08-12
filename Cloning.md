@@ -28,7 +28,7 @@ void f(SomeDerivedType const &v)
 	auto clone0 = SomeDerivedType::Clone(v); //unique_ptr<SomeDerivedType>
 	auto clone1 = SomeParentType::Clone(v); //unique_ptr<SomeParentType>
 
-	g(clone0->some_method());
-	h(*clone1);
+	g(*clone0);
+	h(std::move(clone1));
 }
 ```
