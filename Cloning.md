@@ -10,7 +10,7 @@ struct MyClass
 : resplunk::util::CloneImplementor<MyClass>
 {
 protected:
-	MyClass(MyClass const &from);
+	MyClass(MyClass const &from) noexcept;
 private:
 	virtual MyClass *clone() const noexcept override
 	{
@@ -23,7 +23,7 @@ You need to properly implement the protected copy constructor to account for par
 ## Cloning Instances
 To properly clone an instance of a cloneable class, you need to call the static `Clone` member function from the class type you want the resulting clone to be accessible through:
 ```cpp
-void f(SomeDerivedType const &v)
+void f(SomeDerivedType const &v) noexcept
 {
 	auto clone0 = SomeDerivedType::Clone(v); //unique_ptr<SomeDerivedType>
 	auto clone1 = SomeParentType::Clone(v); //unique_ptr<SomeParentType>
