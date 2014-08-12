@@ -1,5 +1,7 @@
 Recipe Spelunker is event-driven, meaning that things "happen" as a result of events. Event Handling is split into two parts: processing, where the event can be changed but not the state of the program, and reacting, where the state of the program can be changed, but not the event. Processing always happens before reacting. You can also choose to only have an event processed or only have an event reacted to. Additionally, events have full support for inheritance and even multiple inheritance, so you can derive to your heart's content.
 
+[[_TOC_]]
+
 ## Listening to Events
 Classes which process events extend `resplunk::event::EventProcessor<>`, and classes which react to events extend `resplunk::event::EventReactor<>`. There is also `LambdaEventProcessor<>` and `LambdaEventReactor<>` for the occasional time when you just need a simple lambda to handle an event. A single class can derive from multiple instantiations of the `EventProcessor`/`EventReactor` classes to listen to multiple types of events.
 
