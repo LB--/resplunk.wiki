@@ -9,4 +9,4 @@ cmake -G "Visual Studio 12 2013" -T LLVM-vs2013 -DCMAKE_CXX_FLAGS="-D_HAS_EXCEPT
 Unfortunately you may need to modify some of Visual Studio's header files to make them conform to the C++ standard (and to properly conform to `_HAS_EXCEPTIONS=0` in some cases).
 
 # Client
-Like the server, the client can be compiled via CMake.
+The client depends on [Magnum](https://github.com/mosra/magnum) for rendering - you will need to install it and properly set `CMAKE_INSTALL_PATH` with every invocation of cmake.
