@@ -16,11 +16,11 @@ struct MyListener
 	//
 
 private:
-	virtual void onEvent(SomeEvent &e) const noexcept override
+	virtual void process(SomeEvent &e) const noexcept override
 	{
 		//process event
 	}
-	virtual void onEvent(SomeEvent const &e) noexcept override
+	virtual void react(SomeEvent const &e) noexcept override
 	{
 		//react to event
 	}
