@@ -6,9 +6,10 @@ Recipe Spelunker is event-driven, meaning that things "happen" as a result of ev
 When events are called, the call propagates through the entire class hierarchy. The very first thing that happens is that the root `Event` class' listeners are triggered, then it moves down through the class hierarchy. With multiple inheritance, the base class listeners are triggered in order from left to right as specified. Per invocation of an event, all classes in the hierarchy get their listeners called exactly once. This logic is generated at compile time via template metaprograms, thus no time is spent calculating what to do at runtime.
 
 Example:
-```txt
+```plain
    0
-/ | | \
+  / \
+/ / \ \
 1 2 3 4
 \ / \ /
  5   6
