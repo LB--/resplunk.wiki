@@ -1,6 +1,6 @@
 &lt;&lt; [[Home]]
 
-Recipe Spelunker is event-driven, meaning that things "happen" as a result of events. Event Handling is split into two parts: processing, where the event can be changed but not the state of the program, and reacting, where the state of the program can be changed, but not the event. Processing always happens before reacting. You can also choose to only have an event processed or only have an event reacted to. Additionally, events have full support for inheritance and even multiple inheritance, so you can derive to your heart's content.
+Resplunk is event-driven, meaning that things "happen" as a result of events. Event Handling is split into two parts: processing, where the event can be changed but not the state of the program, and reacting, where the state of the program can be changed, but not the event. Processing always happens before reacting. You can also choose to only have an event processed or only have an event reacted to. Additionally, events have full support for inheritance and even multiple inheritance, so you can derive to your heart's content.
 
 ## Order of Execution
 When events are called, the call propagates through the entire class hierarchy. The very first thing that happens is that the root `Event` class' listeners are triggered, then it moves down through the class hierarchy. With multiple inheritance, the base class listeners are triggered in order from left to right as specified. Per invocation of an event, all classes in the hierarchy get their listeners called exactly once. This logic is generated at compile time via template metaprograms, thus no time is spent calculating what to do at runtime.
@@ -18,7 +18,7 @@ Example:
 ```
 0 is the root `Event` class, and 7 is the fully derived type of the event instance that was called.
 
-## Listening to [Events](https://github.com/LB--/Recipe-Spelunker/blob/server/include/resplunk/event/Events.hpp)
+## Listening to [Events](https://github.com/LB--/resplunk/blob/server/include/resplunk/event/Events.hpp)
 Classes which process events derive from`resplunk::event::Processor<>`, and classes which react to events derive from `resplunk::event::Reactor<>`. There is also `LambdaProcessor<>` and `LambdaReactor<>` for the occasional time when you just need a simple lambda to handle an event. A single class can derive from multiple instantiations of the `Processor`/`Reactor` classes to listen to multiple types of events.
 
 You should also be aware of `resplunk::event::ListenerPriority`, which you can pass to the constructors for `Processor`/`Reactor`. Priorities with lower values are executed before priorities with higher values. If multiple listeners have the same priority, they are executed in the order they began listening. You can change your priority or stop listening by calling `ignore()` from the particular `Processor`/`Reactor` and then optionally later calling `listen()` with, optionally, the priority. For extreme cases, you can use `ListenerPriority::FIRST` or `ListenerPriority::LAST`.
@@ -55,19 +55,19 @@ SomeEvent{/**/}.call();
 ## The predefined events
 For your convenience some types of events are defined for you, or they are necessary for the functionality of resplunk. Not all predefined events are in the `resplunk::event::` namespace - instead they are located within their respective classes or namespaces. Most predefined events are abstract and require you to derive them with your own events, which you will see how do do in the next section.
 
-### [`Event`](https://github.com/LB--/Recipe-Spelunker/blob/server/include/resplunk/event/Event.hpp)
+### [`Event`](https://github.com/LB--/resplunk/blob/server/include/resplunk/event/Event.hpp)
 When you `#include "resplunk/event/Event.hpp"` you get access to `resplunk::event::Event`, which is the enforced base class of all events.
 
-### [`Cancellable`](https://github.com/LB--/Recipe-Spelunker/blob/server/include/resplunk/event/Cancellable.hpp)
+### [`Cancellable`](https://github.com/LB--/resplunk/blob/server/include/resplunk/event/Cancellable.hpp)
 When you `#include "resplunk/event/Cancellable.hpp"` you get access to `resplunk::event::Cancellable`, which is the base class for all events that can be cancelled. If an event is cancelled, invoking `react()` will have no effect.
 
-### [`Cloneable<>`](https://github.com/LB--/Recipe-Spelunker/blob/server/include/resplunk/event/Cloneable.hpp)
+### [`Cloneable<>`](https://github.com/LB--/resplunk/blob/server/include/resplunk/event/Cloneable.hpp)
 When you `#include "resplunk/event/Cloneable.hpp"` you get access to `resplunk::event::Cloneable`, which is the base class for all events that can be cloned. Why or when would you need to clone an event? That's for you to decide. You should consult the documentation for [`Cloneable` types](Cloning) to learn how to properly derive this event.
 
-### [`Construct<>`](https://github.com/LB--/Recipe-Spelunker/blob/server/include/resplunk/event/Construct.hpp)
+### [`Construct<>`](https://github.com/LB--/resplunk/blob/server/include/resplunk/event/Construct.hpp)
 When you `#include "resplunk/event/Construct.hpp"` you get access to `resplunk::event::Construct`, which is a template base class for classes that need to fire an event when they are constructed. `Construct` events intentionally ignore the inheritance tree for their particular class - as they are called from constructors, the more-derived class constructors have not been called yet. Once the `Construct` event has ended, the more-derived class' constructor will call its own `Construct` event, and so on.
 
-### [`Destruct<>`](https://github.com/LB--/Recipe-Spelunker/blob/server/include/resplunk/event/Destruct.hpp)
+### [`Destruct<>`](https://github.com/LB--/resplunk/blob/server/include/resplunk/event/Destruct.hpp)
 When you `#include "resplunk/event/Construct.hpp"` you get access to `resplunk::event::Destruct`, which is a template base class for classes that need to fire an event when they are destructed. `Destruct` events intentionally ignore the inheritance tree for their particular class - as they are called from destructors, the less-derived class destructors have not been called yet. Once the `Destruct` event has ended, the less-derived class' destructor will call its own `Destruct` event, and so on.
 
 ### Other
