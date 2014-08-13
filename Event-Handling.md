@@ -68,8 +68,8 @@ struct MyEvent
 	resplunk::server::Server::SpecificEvent
 >
 {
-	MyEvent(resplunk::server::Server &s)
-	: resplunk::server::Server::Specific(s)
+	MyEvent(Specific_t &s)
+	: SpecificTo_t(s)
 	{
 	}
 };
