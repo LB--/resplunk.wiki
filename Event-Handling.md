@@ -64,7 +64,7 @@ struct MyEvent
 : resplunk::event::Implementor
 <
 	MyEvent,
-	resplunk::event::CanellableEvent,
+	resplunk::event::Cancellable,
 	resplunk::server::Server::SpecificEvent
 >
 {
