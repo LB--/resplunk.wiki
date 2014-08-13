@@ -16,6 +16,7 @@ Example:
   \ /
    7
 ```
+0 is the root `Event` class, and 7 is the fully derived type of the event instance that was called.
 
 ## Listening to [Events](https://github.com/LB--/Recipe-Spelunker/blob/server/include/resplunk/event/Events.hpp)
 Classes which process events derive from`resplunk::event::Processor<>`, and classes which react to events derive from `resplunk::event::Reactor<>`. There is also `LambdaProcessor<>` and `LambdaReactor<>` for the occasional time when you just need a simple lambda to handle an event. A single class can derive from multiple instantiations of the `Processor`/`Reactor` classes to listen to multiple types of events.
