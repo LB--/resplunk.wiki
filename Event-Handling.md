@@ -31,19 +31,22 @@ You should also be aware of `resplunk::event::ListenerPriority`, which you can p
 Example event listener:
 ```cpp
 struct MyListener
-: private resplunk::event::Processor<SomeEvent>
-, private resplunk::event::Reactor<SomeEvent>
+: private resplunk::event::Processor<resplunk::server::Server::SpecificEvent>
+, private resplunk::event::Reactor<resplunk::server::Server::SpecificEvent>
 {
-	//
+	using E = resplunk::server::Server::SpecificEvent;
+	int count = 0;
 
 private:
-	virtual void process(SomeEvent &e) const noexcept override
+	virtual void process(E &e) const noexcept override
 	{
-		//process event
+		//count is const
+		//e.specific() returns const
 	}
-	virtual void react(SomeEvent const &e) noexcept override
+	virtual void react(E const &e) noexcept override
 	{
-		//react to event
+		//count is non-const
+		//e.specific() returns non-const
 	}
 };
 ```
