@@ -98,7 +98,7 @@ struct MyEvent
 	}
 };
 ```
-That's it! Your new event type is ready to be used.
+That's it! Your new event type is ready to be used. [Just be sure to reread the processing vs reacting section](https://github.com/LB--/resplunk/wiki/Event-Handling#processing-vs-reacting) before adding member functions and data members.
 
 ## Event Recursion
 Although currently untested, event recursion should be fully supported.
