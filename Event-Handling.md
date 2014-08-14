@@ -98,7 +98,7 @@ struct MyEvent
 	}
 };
 ```
-That's it! Your new event type is ready to be used. [Just be sure to reread the processing vs reacting section](https://github.com/LB--/resplunk/wiki/Event-Handling#processing-vs-reacting) before adding member functions and data members. Members which affect the state of the event itself should have the same (normal) const correctness. Members which affect the state of the application should have _inversed_ const-correctness.
+That's it! Your new event type is ready to be used. [Just be sure to reread the processing vs reacting section](https://github.com/LB--/resplunk/wiki/Event-Handling#processing-vs-reacting) before adding member functions and data members. Members which affect the state of the event itself should have normal const-correctness. Members which affect the state of the application should have _inversed_ const-correctness.
 
 ## Event Recursion
 Although currently untested, event recursion should be fully supported.
