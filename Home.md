@@ -1,6 +1,6 @@
 Welcome to the Resplunk wiki!
 
-Resplunk is a C++1z game engine where the two primary goals are separation of client and server and maximum modularity. The client is effectively a render target that the server draws to, and knows nothing of any of the inner workings of the game (other than the bare basics).
+Resplunk is a C++1z voxel game engine where the two primary goals are separation of client and server and maximum modularity. The client is effectively a render target that the server draws to, and knows nothing of any of the inner workings of the game (other than the bare basics).
 
 **This project is currently in early development stages and everything is in flux - it is not ready for use.**
 
