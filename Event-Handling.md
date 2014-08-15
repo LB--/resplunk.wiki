@@ -70,16 +70,16 @@ When you `#include "resplunk/event/Event.hpp"` you get access to `resplunk::even
 When you `#include "resplunk/event/Cancellable.hpp"` you get access to `resplunk::event::Cancellable`, which is the base class for all events that can be cancelled. If an event is cancelled, invoking `react()` will have no effect.
 
 ### [`Cloneable<>`](https://github.com/LB--/resplunk/blob/server/include/resplunk/event/Cloneable.hpp)
-When you `#include "resplunk/event/Cloneable.hpp"` you get access to `resplunk::event::Cloneable`, which is the base class for all events that can be cloned. Why or when would you need to clone an event? That's for you to decide. You should consult the documentation for [`Cloneable` types](Cloning) to learn how to properly derive this event.
+When you `#include "resplunk/event/Cloneable.hpp"` you get access to `resplunk::event::Cloneable`, which is the base class for all events that can be cloned. Why or when would you need to clone an event? That's for you to decide. You should consult the documentation for [`Cloneable` types](Cloning) to learn how to properly derive this event. Be aware, there's [an ugly part](#the-ugly-part).
 
 ### [`Construct<>`](https://github.com/LB--/resplunk/blob/server/include/resplunk/event/Construct.hpp)
-When you `#include "resplunk/event/Construct.hpp"` you get access to `resplunk::event::Construct`, which is a template base class for classes that need to fire an event when they are constructed. `Construct` events intentionally ignore the inheritance tree for their particular class - as they are called from constructors, the more-derived class constructors have not been called yet. Once the `Construct` event has ended, the more-derived class' constructor will call its own `Construct` event, and so on.
+When you `#include "resplunk/event/Construct.hpp"` you get access to `resplunk::event::Construct`, which is a template base class for classes that need to fire an event when they are constructed. `Construct` events intentionally ignore the inheritance tree for their particular class - as they are called from constructors, the more-derived class constructors have not been called yet. Once the `Construct` event has ended, the more-derived class' constructor will call its own `Construct` event, and so on. Be aware, there's [an ugly part](#the-ugly-part).
 
 ### [`Destruct<>`](https://github.com/LB--/resplunk/blob/server/include/resplunk/event/Destruct.hpp)
-When you `#include "resplunk/event/Construct.hpp"` you get access to `resplunk::event::Destruct`, which is a template base class for classes that need to fire an event when they are destructed. `Destruct` events intentionally ignore the inheritance tree for their particular class - as they are called from destructors, the less-derived class destructors have not been called yet. Once the `Destruct` event has ended, the less-derived class' destructor will call its own `Destruct` event, and so on.
+When you `#include "resplunk/event/Construct.hpp"` you get access to `resplunk::event::Destruct`, which is a template base class for classes that need to fire an event when they are destructed. `Destruct` events intentionally ignore the inheritance tree for their particular class - as they are called from destructors, the less-derived class destructors have not been called yet. Once the `Destruct` event has ended, the less-derived class' destructor will call its own `Destruct` event, and so on. Be aware, there's [an ugly part](#the-ugly-part).
 
 ### Other
-As stated before, not all events are in the `resplunk::event::` namespace - they are located in or next to their respective classes.
+As stated before, not all events are in the `resplunk::event::` namespace - they are located in or next to their respective classes. Be aware, there's [an ugly part](#the-ugly-part) for template events.
 
 ## Implementing your own Event
 To implement your own kind of event, you need to derive from `resplunk::event::Implementor<>`. The first template parameter is your new event class, and the rest are all the parent event classes. For example, to create a server-specific event that can be cancelled:
