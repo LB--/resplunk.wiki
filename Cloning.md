@@ -18,7 +18,7 @@ private:
 	}
 };
 ```
-You need to properly implement the protected copy constructor to account for parent classes and deriving classes.
+You need to properly implement the protected copy constructor to account for parent classes and deriving classes. Note that abstract classes do not need to implement the `clone()` member function as it will never (should never) be used.
 
 ## Cloning Instances
 To properly clone an instance of a cloneable class, you need to call the static `Clone` member function from the class type you want the resulting clone to be accessible through:
