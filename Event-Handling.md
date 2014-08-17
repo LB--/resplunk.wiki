@@ -55,12 +55,12 @@ private:
 	virtual void process(ServerSpecificEvent &e) const noexcept override
 	{
 		//blah is const
-		//e.specific() returns const
+		//e.instance() returns const
 	}
 	virtual void react(ServerSpecificEvent const &e) noexcept override
 	{
 		//blah is non-const
-		//e.specific() returns non-const
+		//e.instance() returns non-const
 	}
 };
 ```
