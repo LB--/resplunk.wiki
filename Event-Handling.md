@@ -10,7 +10,7 @@ Resplunk is event-driven, meaning that things "happen" as a result of events. Ev
  * [`Event`](#event)
  * [`Cancellable`](#cancellable)
  * [`Exclusive`](#exclusive)
- * [`Cloneable<>`](#cloneable)
+ * [`Cloneable`](#cloneable)
  * [`Construct<>` and `Destruct<>`](#construct-and-destruct)
  * [Other](#other)
 * [Implementing your own Event](#implementing-your-own-event)
@@ -87,8 +87,8 @@ When you `#include "resplunk/event/Cancellable.hpp"` you get access to `resplunk
 ### [`Exclusive`](https://github.com/LB--/resplunk/blob/server/include/resplunk/event/Exclusive.hpp)
 When you `#include "resplunk/event/Exclusive.hpp"` you get access to `resplunk::event::Exclusive`, which is the base class for all events which should have exactly either 0 or 1 reactors. During the processing phase, the last processor to `claim(reactor)` the event will ensure that the specified reactor is the only reactor which will be called for the event.
 
-### [`Cloneable<>`](https://github.com/LB--/resplunk/blob/server/include/resplunk/event/Cloneable.hpp)
-When you `#include "resplunk/event/Cloneable.hpp"` you get access to `resplunk::event::Cloneable`, which is the base class for all events that can be cloned. Why or when would you need to clone an event? That's for you to decide. You should consult the documentation for [`Cloneable` types](Cloning) to learn how to properly derive this event. Be aware, there's [an ugly part](#the-ugly-part).
+### [`Cloneable`](https://github.com/LB--/resplunk/blob/server/include/resplunk/event/Cloneable.hpp)
+When you `#include "resplunk/event/Cloneable.hpp"` you get access to `resplunk::event::Cloneable`, which is the base class for all events that can be cloned. Why or when would you need to clone an event? That's for you to decide. You should consult the documentation for [`Cloneable` types](Cloning) to learn how to properly derive this event.
 
 ### [`Construct<>`](https://github.com/LB--/resplunk/blob/server/include/resplunk/event/RAII.hpp) and [`Destruct<>`](https://github.com/LB--/resplunk/blob/server/include/resplunk/event/RAII.hpp)
 When you `#include "resplunk/event/RAII.hpp"` you get access to `resplunk::event::Construct`, which is a template base class for classes that need to fire an event when they are constructed. `Construct` events intentionally ignore the inheritance tree for their particular class - as they are called from constructors, the more-derived class constructors have not been called yet. Once the `Construct` event has ended, the more-derived class' constructor will call its own `Construct` event, and so on. Be aware, there's [an ugly part](#the-ugly-part).
@@ -136,7 +136,7 @@ MyEvent::Registrar_t MyEvent::Implementor_t::registrar {};
 That's it! Your new event type is ready to be used. [Just be sure to reread the processing vs reacting section](https://github.com/LB--/resplunk/wiki/Event-Handling#processing-vs-reacting) before adding member functions and data members. Members which affect the state of the event itself should have normal const-correctness. Members which affect the state of the application should have _inversed_ const-correctness.
 
 ### The Ugly Part
-The `resplunk::event::Implementor` class needs to store static data (`resplunk::event::Registrar`), but since it is a template, you have to manually define that static data for every instantiation of `Implementor`. You saw how to do it in the `MyEvent` example above - it's the only reason you need a source file at all. The even uglier part is that events which are templates require you to define the static data for each instantiation of them you generate. Why is this even needed at all? To be able to use resplunk as a library! Templates and libraries are notoriously tricky, as you know. The only templated event class that has the static data defined for you is `Cloneable<>`, but only for `Cloneable<std::unique_ptr>` and `Cloneable<std::shared_ptr>`. The rest is up to you.
+The `resplunk::event::Implementor` class needs to store static data (`resplunk::event::Registrar`), but since it is a template, you have to manually define that static data for every instantiation of `Implementor`. You saw how to do it in the `MyEvent` example above - it's the only reason you need a source file at all. The even uglier part is that events which are templates require you to define the static data for each instantiation of them you generate. Why is this even needed at all? To be able to use resplunk as a library! Templates and libraries are notoriously tricky, as you know.
 
 ## Event Recursion
 Although currently untested, event recursion should be fully supported.
