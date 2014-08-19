@@ -1,8 +1,8 @@
 &lt;&lt; [[Home]]
 
-When you `#include "resplunk/util/Cloneable.hpp"`, you get access to `resplunk::util::Cloneable<>` and `resplunk::util::CloneImplementor<>`. If you want to make a class cloneable, it and all its derived classes should derive from `CloneImplementor<>`. The first template parameter is your deriving class, and additionally  you can use e.g. `CloneImplementor<MyClass, std::shared_ptr>` or any other wrapper. If you want to pass additional arguments to the wrapper, you can do that too, e.g. `CloneImplementor<MyClass, std::unique_ptr, MyDeleter>`.
+When you `#include "resplunk/util/Cloneable.hpp"`, you get access to `resplunk::util::Cloneable` and `resplunk::util::CloneImplementor<>`. If you want to make a class cloneable, it and all its derived classes should derive from `CloneImplementor<>`. The template parameter is your deriving class, e.g. `CloneImplementor<MyClass>`.
 
-Once you have derived from `CloneImplementor<>`, you need to override the private virtual member function `clone()` (or omit it for abstract classes). All `CloneImplementor<>` does for you is provide the static `Clone()` member function which is used to properly clone a class.
+Once you have derived from `CloneImplementor<>`, you need to override the private virtual member function `clone()` (or omit it for abstract classes). All `CloneImplementor<>` does for you is provide the static `Clone<>()` member function which is used to properly clone a class.
 
 Example cloneable class:
 ```cpp
@@ -25,8 +25,8 @@ To properly clone an instance of a cloneable class, you need to call the static 
 ```cpp
 void f(SomeDerivedType const &v) noexcept
 {
-	auto clone0 = SomeDerivedType::Clone(v); //unique_ptr<SomeDerivedType>
-	auto clone1 = SomeParentType::Clone(v); //unique_ptr<SomeParentType>
+	auto clone0 = SomeDerivedType::Clone<>(v); //unique_ptr<SomeDerivedType>
+	auto clone1 = SomeParentType::Clone<std::shared_ptr>(v); //shared_ptr<SomeParentType>
 
 	g(*clone0);
 	h(std::move(clone1));
