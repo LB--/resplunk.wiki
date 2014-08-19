@@ -9,6 +9,7 @@ Resplunk is event-driven, meaning that things "happen" as a result of events. Ev
 * [The predefined events](#the-predefined-events)
  * [`Event`](#event)
  * [`Cancellable`](#cancellable)
+ * [`Exclusive`](#exclusive)
  * [`Cloneable<>`](#cloneable)
  * [`Construct<>` and `Destruct<>`](#construct-and-destruct)
  * [Other](#other)
@@ -82,6 +83,9 @@ When you `#include "resplunk/event/Event.hpp"` you get access to `resplunk::even
 
 ### [`Cancellable`](https://github.com/LB--/resplunk/blob/server/include/resplunk/event/Cancellable.hpp)
 When you `#include "resplunk/event/Cancellable.hpp"` you get access to `resplunk::event::Cancellable`, which is the base class for all events that can be cancelled. If an event is cancelled, invoking `react()` will have no effect.
+
+### [`Exclusive`](https://github.com/LB--/resplunk/blob/server/include/resplunk/event/Exclusive.hpp)
+When you `#include "resplunk/event/Exclusive.hpp"` you get access to `resplunk::event::Exclusive`, which is the base classes for all events which should have exactly either 0 or 1 reactors. During processing phase, the last processor to `claim(reactor)` the event will ensure that the specified reactor is the only reactor which will be called for the event.
 
 ### [`Cloneable<>`](https://github.com/LB--/resplunk/blob/server/include/resplunk/event/Cloneable.hpp)
 When you `#include "resplunk/event/Cloneable.hpp"` you get access to `resplunk::event::Cloneable`, which is the base class for all events that can be cloned. Why or when would you need to clone an event? That's for you to decide. You should consult the documentation for [`Cloneable` types](Cloning) to learn how to properly derive this event. Be aware, there's [an ugly part](#the-ugly-part).
