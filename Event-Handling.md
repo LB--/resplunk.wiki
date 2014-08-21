@@ -102,34 +102,37 @@ As stated before, not all events are in the `resplunk::event::` namespace - they
 To implement your own kind of event, you need to derive from `resplunk::event::Implementor<>`. The first template parameter is your new event class, and the rest are all the parent event classes. For example, to create a server-specific event that can be cancelled:
 ```cpp
 //In MyEvent.hpp
-struct MyEvent
-: resplunk::event::Implementor
-<
-	MyEvent,
-	resplunk::event::Cancellable,
-	resplunk::server::Server::Event
->
+namespace MyNamespace
 {
-	MyEvent(Server &s)
-	: s(s)
+	struct MyEvent
+	: resplunk::event::Implementor
+	<
+		MyEvent,
+		resplunk::event::Cancellable,
+		resplunk::server::Server::Event
+	>
 	{
-	}
+		MyEvent(Server &s)
+		: s(s)
+		{
+		}
 
-	virtual Server const &instance() noexcept override
-	{
-		return s;
-	}
-	virtual Server &instance() const noexcept override
-	{
-		return s;
-	}
+		virtual Server const &instance() noexcept override
+		{
+			return s;
+		}
+		virtual Server &instance() const noexcept override
+		{
+			return s;
+		}
 
-private:
-	Server &s;
-};
+	private:
+		Server &s;
+	};
+}
 
 //In MyEvent.cpp
-RESPLUNK_EVENT(MyEvent);
+RESPLUNK_EVENT(MyNamespace::MyEvent);
 //Yes, it's ugly, but it's required and cannot be inside any namespace.
 ```
 That's it! Your new event type is ready to be used. [Just be sure to reread the processing vs reacting section](https://github.com/LB--/resplunk/wiki/Event-Handling#processing-vs-reacting) before adding member functions and data members. Members which affect the state of the event itself should have normal const-correctness. Members which affect the state of the application should have _inversed_ const-correctness.
