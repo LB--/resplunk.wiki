@@ -129,14 +129,13 @@ private:
 };
 
 //In MyEvent.cpp
-template<>
-MyEvent::Registrar_t MyEvent::Implementor_t::registrar {};
+RESPLUNK_EVENT(MyEvent);
 //Yes, it's ugly, but it's required and cannot be inside any namespace.
 ```
 That's it! Your new event type is ready to be used. [Just be sure to reread the processing vs reacting section](https://github.com/LB--/resplunk/wiki/Event-Handling#processing-vs-reacting) before adding member functions and data members. Members which affect the state of the event itself should have normal const-correctness. Members which affect the state of the application should have _inversed_ const-correctness.
 
 ### The Ugly Part
-The `resplunk::event::Implementor` class needs to store static data (`resplunk::event::Registrar`), but since it is a template, you have to manually define that static data for every instantiation of `Implementor`. You saw how to do it in the `MyEvent` example above - it's the only reason you need a source file at all. The even uglier part is that events which are templates require you to define the static data for each instantiation of them you generate. Why is this even needed at all? To be able to use resplunk as a library! Templates and libraries are notoriously tricky, as you know.
+The `resplunk::event::Implementor` class needs to store static data (`resplunk::event::Registrar`), but since it is a template, you have to manually define that static data for every instantiation of `Implementor`. You saw how to do it in the `MyEvent` example above - it's the only reason you need a source file at all. The even uglier part is that events which are templates require you to define the static data for each instantiation of them you generate. Why is this even needed at all? To be able to use resplunk as a library! Templates and libraries are notoriously tricky, as you know. Macros are a necessary evil here, unfortunately.
 
 ## Event Recursion
 Although currently untested, event recursion should be fully supported.
