@@ -57,11 +57,15 @@ private:
 	{
 		//blah is const
 		//e.instance() returns const
+		//you may change the event
+		//you should NOT change the application state
 	}
 	virtual void react(ServerSpecificEvent const &e) noexcept override
 	{
 		//blah is non-const
 		//e.instance() returns non-const
+		//you may NOT change the event
+		//you should change the application state
 	}
 };
 ```
