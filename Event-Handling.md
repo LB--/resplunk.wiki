@@ -45,22 +45,22 @@ You should also be aware of `resplunk::event::ListenerPriority`, which you can p
 
 Example event listener:
 ```cpp
-using ServerSpecificEvent = resplunk::server::Server::SpecificEvent;
+using ServerEvent = resplunk::server::Server::Event;
 struct MyListener
-: private resplunk::event::Processor<ServerSpecificEvent>
-, private resplunk::event::Reactor<ServerSpecificEvent>
+: private resplunk::event::Processor<ServerEvent>
+, private resplunk::event::Reactor<ServerEvent>
 {
 	int blah = 0;
 
 private:
-	virtual void process(ServerSpecificEvent &e) const noexcept override
+	virtual void process(ServerEvent &e) const noexcept override
 	{
 		//blah is const
 		//e.instance() returns const
 		//you may change the event
 		//you should NOT change the application state
 	}
-	virtual void react(ServerSpecificEvent const &e) noexcept override
+	virtual void react(ServerEvent const &e) noexcept override
 	{
 		//blah is non-const
 		//e.instance() returns non-const
