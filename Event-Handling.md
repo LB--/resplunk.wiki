@@ -165,7 +165,7 @@ struct MyCaseSpecificResolver
 	virtual void react() const noexcept override = 0;
 };
 ```
-After that, use `Iplementor` like this:
+After that, use `Implementor` like this:
 ```cpp
 struct MyEvent
 : resplunk::event::Implementor<MyEvent, MyCaseSpecificResolver<Parent1, Parent2, Parent3>>
