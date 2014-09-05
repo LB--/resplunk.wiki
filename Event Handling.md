@@ -149,7 +149,7 @@ The `resplunk::event::Implementor` class needs to store static data (`resplunk::
 Although currently untested, event recursion should be fully supported.
 
 ## Resolving Multiple Inheritance Conflicts
-For the most part, multiple inheritance of events should work just fine. There only case you may have issue with is when you try to inherit two or more events which override the same virtual function. With normal multiple inheritance this would not be an issue as you would just override that member function in your class and be done with it, however C++ does not consider the fact that an abstract class need not override the ambiguous virtual function and so an error occurs while instantiating the `resplunk::event::Implementor` class.
+For the most part, multiple inheritance of events should work just fine. The only case you may have issue with is when you try to inherit two or more events which override the same virtual function. With normal multiple inheritance this would not be an issue as you would just override that member function in your class and be done with it, however C++ does not consider the fact that an abstract class need not override the ambiguous virtual function and so an error occurs while instantiating the `resplunk::event::Implementor` class.
 
 Until a future standard of C++ eventually fixes this issue, you have to help out `Implementor` by providing a class that properly inherits all the parent classes you want:
 ```cpp
