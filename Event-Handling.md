@@ -16,7 +16,7 @@ Resplunk is event-driven, meaning that things "happen" as a result of events. Ev
 * [Implementing your own Event](#implementing-your-own-event)
  * [The Ugly Part](#the-ugly-part)
 * [Event Recursion](#event-recursion)
-* [Resolving Multiple Inheritance Conflicts][#resolving-multiple-inheritance-conflicts]
+* [Resolving Multiple Inheritance Conflicts](#resolving-multiple-inheritance-conflicts)
 
 ## Processing vs Reacting
 The difference between processing and reacting is intentional, and so profound that there is no common "listener" class between processors and reactors. Processing an event means _only the event should be modified_. Trying to change the state of the application during the processing phase is _wrong_ and should never be done. Reacting is where the event can no longer be modified, but you are _expected_ to change the state of the application. The reasoning behind this is that an event might never move on from the processing phase to the reacting phase, and if you already did something because of the event during the processing phase, there is no way to know that you need to undo it.
