@@ -1,18 +1,6 @@
-Welcome to the Resplunk wiki!
+Resplunk is a collection of small libraries that can be consumed individually instead of as a whole. [Biicode](https://www.biicode.com/) is used for dependency management, so you need that if you want to quickly start using one of these libraries in your project.
 
-Resplunk is a C++1z voxel game engine where the two primary goals are separation of client and server and maximum modularity. The client is effectively a render target that the server draws to, and knows nothing of any of the inner workings of the game (other than the bare basics).
-
-**This project is currently in early development stages and everything is in flux - it is not ready for use.**
-
-For compilation instructions, see [[Compilation]].
-
-# Server
-The server is located in the `server` branch.
-## Concepts
+# The Libraries
 * [[Exceptions]]
 * [[Event Handling]]
 * [[Cloning]]
-* [[Threading]]
-
-# Client
-The client is located in the `client` branch. It depends on [Magnum](https://github.com/mosra/magnum) for rendering.
